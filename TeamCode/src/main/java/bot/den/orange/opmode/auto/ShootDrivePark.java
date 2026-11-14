@@ -54,8 +54,8 @@ public class ShootDrivePark extends OpMode {
                 if (shotTimer.seconds() > 5) {
                     shooter.stopLauncher();
                     drive.resetEncoders();
+                    state = AutoState.DRIVE;
                 }
-                state = AutoState.DRIVE;
                 break;
             case DRIVE:
                 shooter.stopLauncher();
@@ -102,6 +102,7 @@ public class ShootDrivePark extends OpMode {
                 if (drive.drive(70, DistanceUnit.INCH)) {
                     drive.resetEncoders();
                     state = AutoState.END;
+                }
         }
     }
 }

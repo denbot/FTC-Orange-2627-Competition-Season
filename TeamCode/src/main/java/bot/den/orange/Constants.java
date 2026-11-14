@@ -51,7 +51,5 @@ public class Constants {
         public static final double launcherVelocityBumpRpm = 5;
         public static final double shooterSpeedClose = 1150;
         public static final double shooterSpeedFar = 1350;
-        public static final double feedTimeSeconds;
-        public static final double launchTimeSeconds;
     }
 }
