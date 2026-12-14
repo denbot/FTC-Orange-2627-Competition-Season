@@ -10,7 +10,7 @@ import bot.den.orange.subsystems.Drive;
 import bot.den.orange.subsystems.Intake;
 import bot.den.orange.subsystems.Shooter;
 
-@Autonomous(name = "ShootDrivePark", group = "Orange", preselectTeleOp = "BaseTeleop" )
+@Autonomous(name = "Drive", group = "Orange", preselectTeleOp = "BaseTeleop" )
 public class LoopdyLoop extends OpMode {
     enum AutoState{
         DRIVE_A,
@@ -40,9 +40,10 @@ public class LoopdyLoop extends OpMode {
     public void loop() {
         switch (state) {
             case DRIVE_A:
-                if (drive.drive(30, DistanceUnit.INCH));
-                drive.resetEncoders();
-                state = AutoState.TURN_A;
+                if (drive.drive(12, DistanceUnit.INCH)){
+                    state = AutoState.END;
+                }
+
         }
     }
 }

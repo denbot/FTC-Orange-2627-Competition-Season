@@ -1,4 +1,4 @@
-package bot.den.orange.subsystems;
+  package bot.den.orange.subsystems;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 
@@ -33,7 +33,7 @@ public class Shooter implements BaseSubsystem {
 
         launcherServo.setPower(Constants.Shooter.feederStopPower);
 
-        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(300, 0, 0, 10));
+        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(600, 0, 0, 10));
 
         launcherServo.setDirection(DcMotorSimple.Direction.REVERSE);
         launcher.setDirection(DcMotorSimple.Direction.FORWARD);

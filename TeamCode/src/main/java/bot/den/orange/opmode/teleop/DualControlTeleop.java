@@ -36,8 +36,10 @@ public class DualControlTeleop extends OpMode {
 
         if (gamepad1.right_bumper) {
             shooter.shoot();
+            intake.intake();
         } else if (gamepad1.rightBumperWasReleased()) {
             shooter.stop();
+            intake.stopIntake();
         }
 
         if (gamepad1.left_bumper) {
