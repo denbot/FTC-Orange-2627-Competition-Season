@@ -49,7 +49,7 @@ public class Constants {
         public static final double launcherStopVelocityRpm = 0.0;
         public static final double feederServoPower = 1;
         public static final double launcherVelocityBumpRpm = 5;
-        public static final double shooterSpeedClose = 1150;
-        public static final double shooterSpeedFar = 1350;
+        public static final double shooterSpeedClose = 1500;
+        public static final double shooterSpeedFar = 1600;
     }
 }

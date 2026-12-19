@@ -22,6 +22,7 @@ public class BaseTeleop extends OpMode {
 
         telemetry.addData("Status", "Initialized");
     }
+
     @Override
     public void loop() {
         drive.arcadeDrive(-gamepad1.left_stick_y, gamepad1.right_stick_x);
@@ -32,20 +33,19 @@ public class BaseTeleop extends OpMode {
             shooter.stopLauncher();
         }
 
-        if(gamepad1.right_bumper){
+        if (gamepad1.right_bumper) {
             shooter.shoot();
-        }
-        else if(gamepad1.rightBumperWasReleased()){
+            intake.intake();
+        } else if (gamepad1.rightBumperWasReleased()) {
             shooter.stop();
+            intake.stopIntake();
         }
 
-        if (gamepad1.left_bumper){
+        if (gamepad1.left_bumper) {
             intake.intake();
-        }
-        else if(gamepad1.left_trigger > 0.5){
+        } else if (gamepad1.left_trigger > 0.5) {
             intake.outtake();
-        }
-        else{
+        } else {
             intake.stopIntake();
         }
 

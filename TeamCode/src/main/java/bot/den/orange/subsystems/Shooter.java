@@ -21,11 +21,11 @@ public class Shooter implements BaseSubsystem {
     private CRServo launcherServo = null;
     private double launcherSpeed = Constants.Shooter.shooterSpeedFar;
 
-    public Shooter(Telemetry telemetry){
-        this.telemetry=telemetry;
+    public Shooter(Telemetry telemetry) {
+        this.telemetry = telemetry;
     }
 
-    public void init (HardwareMap hardwareMap){
+    public void init(HardwareMap hardwareMap) {
         launcher = hardwareMap.get(DcMotorEx.class, Constants.Robot.ConfigNames.launcher);
         launcherServo = hardwareMap.get(CRServo.class, Constants.Robot.ConfigNames.launcherServo);
 
@@ -33,42 +33,58 @@ public class Shooter implements BaseSubsystem {
 
         launcherServo.setPower(Constants.Shooter.feederStopPower);
 
-        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(300, 0, 0, 10));
+        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(600, 0, 0, 10));
 
         launcherServo.setDirection(DcMotorSimple.Direction.REVERSE);
         launcher.setDirection(DcMotorSimple.Direction.FORWARD);
     }
 
-    public void startLauncher(){
+    public void startLauncher() {
         launcher.setVelocity(launcherSpeed);
     }
 
-    public void stopLauncher(){
+    public void stopLauncher() {
         launcher.setVelocity(Constants.Shooter.launcherStopVelocityRpm);
     }
-    public void runFeederReverse(){
+
+    public void runFeederReverse() {
         launcherServo.setPower(Constants.Shooter.feederReversePower);
-    };
-    public void showTelemetry(){
+    }
+
+    ;
+
+    public void showTelemetry() {
         telemetry.addData("shooterMotorSpeed", launcher.getVelocity());
         telemetry.addData("shooterServoPower", launcherServo.getPower());
         telemetry.addData("shooterTargetSpeed", launcherSpeed);
     }
 
-    public void shoot(){
+
+    public void shoot() {
         startLauncher();
-        if (Math.abs(launcher.getVelocity()-launcherSpeed) < Constants.Shooter.launcherVelocityToleranceRpm){
+        if (Math.abs(launcher.getVelocity() - launcherSpeed) < Constants.Shooter.launcherVelocityToleranceRpm) {
             launcherServo.setPower(Constants.Shooter.feederServoPower);
         }
     }
-    public void stop(){
+
+    public void startPinwheel() {
+        launcherServo.setPower(Constants.Shooter.feederServoPower);
+    }
+
+    public void stopPinwheel() {
+        launcherServo.setPower(0);
+    }
+
+    public void stop() {
         stopLauncher();
         launcherServo.setPower(Constants.Shooter.feederStopPower);
     }
-    public void changeSpeed(double change){
+
+    public void changeSpeed(double change) {
         launcherSpeed = launcherSpeed + change;
     }
-    public void setTargetSpeed(double targetSpeed){
+
+    public void setTargetSpeed(double targetSpeed) {
         launcherSpeed = targetSpeed;
     }
 }

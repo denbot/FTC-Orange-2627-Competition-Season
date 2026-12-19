@@ -14,7 +14,7 @@ import bot.den.orange.subsystems.Drive;
 import bot.den.orange.subsystems.Intake;
 import bot.den.orange.subsystems.Shooter;
 
-@Autonomous(name = "ShootDrivePark", group = "Orange", preselectTeleOp = "BaseTeleop" )
+@Autonomous(name = "ShootDrivePark", group = "Orange", preselectTeleOp = "BaseTeleop")
 public class ShootDrivePark extends OpMode {
     enum AutoState {
         SHOOT,
@@ -27,6 +27,7 @@ public class ShootDrivePark extends OpMode {
         PARK,
         END
     }
+
     private final Drive drive = new Drive(telemetry);
     private final Shooter shooter = new Shooter(telemetry);
     private final Intake intake = new Intake(telemetry);
@@ -34,14 +35,14 @@ public class ShootDrivePark extends OpMode {
     private final ElapsedTime shotTimer = new ElapsedTime();
 
     @Override
-    public void init(){
+    public void init() {
         drive.init(hardwareMap);
         drive.resetEncoders();
         shooter.init(hardwareMap);
         intake.init(hardwareMap);
     }
 
-    public void start(){
+    public void start() {
         shotTimer.reset();
     }
 
@@ -51,7 +52,7 @@ public class ShootDrivePark extends OpMode {
         switch (state) {
             case SHOOT:
                 shooter.startLauncher();
-                if (shotTimer.seconds() > 5) {
+                if (shotTimer.seconds() > 7) {
                     shooter.stopLauncher();
                     drive.resetEncoders();
                     state = AutoState.DRIVE;

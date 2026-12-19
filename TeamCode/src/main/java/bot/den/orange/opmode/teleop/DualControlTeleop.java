@@ -34,13 +34,15 @@ public class DualControlTeleop extends OpMode {
             shooter.stopLauncher();
         }
 
-        if (gamepad1.right_bumper) {
+        if (gamepad1.left_bumper) {
             shooter.shoot();
-        } else if (gamepad1.rightBumperWasReleased()) {
+            intake.intake();
+        } else if (gamepad1.leftBumperWasPressed()) {
             shooter.stop();
+            intake.stopIntake();
         }
 
-        if (gamepad1.left_bumper) {
+        if (gamepad1.right_bumper) {
             intake.intake();
         } else if (gamepad2.left_trigger > 0.5) {
             intake.outtake();
@@ -48,11 +50,16 @@ public class DualControlTeleop extends OpMode {
             intake.stopIntake();
         }
 
-        if(gamepad2.dpadDownWasPressed()){
+        if (gamepad2.dpadDownWasPressed()) {
             shooter.setTargetSpeed(Constants.Shooter.shooterSpeedFar);
-        }
-        else if(gamepad2.dpadUpWasPressed()){
+        } else if (gamepad2.dpadUpWasPressed()) {
             shooter.setTargetSpeed(Constants.Shooter.shooterSpeedClose);
+        }
+
+        if (gamepad2.squareWasPressed()) {
+            shooter.startPinwheel();
+        } else if (gamepad2.shareWasReleased()) {
+            shooter.stopPinwheel();
         }
 
         drive.showTelemetry();
